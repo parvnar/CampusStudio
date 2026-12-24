@@ -1,0 +1,7 @@
+Package: CampusPreview
+Title: Workspace Preview
+Version: 0.1.1
+Authors@R: person("Local", "Workspace", email = "local@example.invalid", role = c("aut", "cre"))
+Description: Shows a local workspace object preview in the RStudio Viewer pane.
+License: MIT
+Encoding: UTF-8

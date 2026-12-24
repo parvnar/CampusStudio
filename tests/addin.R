@@ -1,0 +1,10 @@
+.libPaths(c(file.path(getwd(), "CampusStudio", ".rlib"), .libPaths()))
+Sys.setenv(CAMPUSSTUDIO_DATA_DIR = file.path(getwd(), "CampusStudio", ".testdata"))
+example_table <- data.frame(a = 1:3, b = c("x", "y", "z"))
+opened_url <- NULL
+options(viewer = function(url) opened_url <<- url)
+CampusPreview::open_workspace_preview()
+stopifnot(startsWith(opened_url, "http://127.0.0.1:5052/open?access="))
+preview <- readLines(file.path(Sys.getenv("CAMPUSSTUDIO_DATA_DIR"), "workspace-preview.tsv"))
+stopifnot(any(grepl("example_table", preview, fixed = TRUE)))
+cat("PASS: installed RStudio addin generated a real workspace preview and local Viewer URL\n")

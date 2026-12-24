@@ -1,0 +1,7 @@
+# RStudio Viewer preview for macOS
+
+This archive contains the RStudio access path, self-contained local chat service for Intel and Apple Silicon Macs, and source for the normal and calculator desktop shell. It uses the same local LAN protocol as the Windows shared preview. The macOS service was cross-published from Windows and has **not** been run on a Mac. The desktop shell needs a Mac with Xcode and the .NET MAUI workload to build; no compiled Mac desktop binary is included.
+
+Extract the archive. In RStudio, install the local pure-R package in `RStudio/CampusPreview` with `install.packages("/path/to/RStudio/CampusPreview", repos = NULL, type = "source")`, restart RStudio, and use **Addins → Workspace Preview**. The first-use sequence is **C** five times while the Viewer is focused, followed by a 5–12 key combination entered and repeated in the setup panel. Later that sequence opens chat. The service uses macOS Keychain for its identity and chat key, listens on LAN port 5051, and serves the Viewer on loopback port 5052. No internet is needed after installation.
+
+The RStudio access path has only been tested on Windows. The Mac build needs a local run and two-device transfer test before relying on it. To build the desktop shell on a Mac, run `dotnet publish Source/Desktop/CampusStudio.Desktop.csproj -f net10.0-maccatalyst -c Release`, then place the matching `CampusStudio.Server` publish directory under the desktop app's `server` folder. This source build step has not been tested here.

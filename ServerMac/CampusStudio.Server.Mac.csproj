@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AssemblyName>CampusStudio.Server</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\CampusCalc.Core\CampusCalc.Core.csproj" />
+    <Compile Include="..\Server\Program.cs" Link="Program.cs" />
+    <Compile Include="..\Server\StudioGate.cs" Link="StudioGate.cs" />
+    <Compile Include="..\Server\SharedEnvironment.cs" Link="SharedEnvironment.cs" />
+    <Compile Include="..\Service\CampusService.cs" Link="CampusService.cs" />
+    <Compile Include="..\Service\CampusService.Files.cs" Link="CampusService.Files.cs" />
+    <Content Include="..\Server\wwwroot\**\*" Link="wwwroot\%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

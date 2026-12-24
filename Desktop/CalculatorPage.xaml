@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="CampusLink.App.CalculatorPage"
+             Title="Calculator"
+             BackgroundColor="#202020">
+    <ContentPage.Resources>
+        <Style x:Key="KeyButton" TargetType="Button">
+            <Setter Property="BackgroundColor" Value="#333333" />
+            <Setter Property="TextColor" Value="#F8F8F8" />
+            <Setter Property="FontSize" Value="25" />
+            <Setter Property="CornerRadius" Value="5" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="Margin" Value="1" />
+        </Style>
+        <Style x:Key="FunctionButton" TargetType="Button" BasedOn="{StaticResource KeyButton}">
+            <Setter Property="BackgroundColor" Value="#2B2B2B" />
+            <Setter Property="FontSize" Value="21" />
+        </Style>
+        <Style x:Key="MemoryButton" TargetType="Button" BasedOn="{StaticResource KeyButton}">
+            <Setter Property="BackgroundColor" Value="Transparent" />
+            <Setter Property="FontSize" Value="15" />
+            <Setter Property="CornerRadius" Value="0" />
+        </Style>
+        <Style x:Key="HeaderButton" TargetType="Button" BasedOn="{StaticResource MemoryButton}">
+            <Setter Property="FontSize" Value="24" />
+        </Style>
+    </ContentPage.Resources>
+
+    <Grid x:Name="CalculatorRoot" RowDefinitions="64,2*,42,5*" RowSpacing="0">
+        <Grid Grid.Row="0" ColumnDefinitions="64,*,48,56" ColumnSpacing="0">
+            <Button Grid.Column="0" Text="☰" Style="{StaticResource HeaderButton}"
+                    Clicked="MenuClicked" />
+            <Label Grid.Column="1" Text="Standard" FontSize="27" FontAttributes="Bold"
+                   TextColor="#F5F5F5" VerticalOptions="Center" />
+            <Button Grid.Column="2" Text="▣" Style="{StaticResource HeaderButton}"
+                    Clicked="MemoryViewClicked" />
+            <Button Grid.Column="3" Text="↶" Style="{StaticResource HeaderButton}"
+                    Clicked="HistoryClicked" />
+        </Grid>
+
+        <Grid Grid.Row="1">
+            <VerticalStackLayout x:Name="CalculatorReadout" VerticalOptions="End" HorizontalOptions="Fill"
+                                 Padding="18,0,14,18" Spacing="2">
+                <Label x:Name="ExpressionLabel" FontSize="15" TextColor="#999999"
+                       HorizontalTextAlignment="End" LineBreakMode="TailTruncation" />
+                <Label x:Name="DisplayLabel" Text="0" FontSize="72" TextColor="#FFFFFF"
+                       HorizontalTextAlignment="End" LineBreakMode="TailTruncation"
+                       FontAutoScalingEnabled="False" />
+            </VerticalStackLayout>
+            <Grid x:Name="ChatHost" Margin="6,1,6,3" IsVisible="False" />
+            <Grid x:Name="SetupHost" IsVisible="False" Padding="14,7"
+                  RowDefinitions="Auto,*,Auto" RowSpacing="4" BackgroundColor="#202020">
+                <Label x:Name="SetupTitle" Text="Choose a key combination" TextColor="White"
+                       FontSize="14" FontAttributes="Bold" />
+                <Label x:Name="SetupProgress" Grid.Row="1" Text="Tap 5 to 12 calculator buttons"
+                       TextColor="#BBBBBB" FontSize="15" VerticalOptions="Center" />
+                <Grid Grid.Row="2" ColumnDefinitions="*,*" ColumnSpacing="8">
+                    <Button Text="Cancel" Clicked="CancelSequenceClicked" BackgroundColor="#333333"
+                            TextColor="White" FontSize="12" CornerRadius="5" />
+                    <Button Grid.Column="1" Text="Done" Clicked="FinishSequenceClicked"
+                            BackgroundColor="#4CC2FF" TextColor="#10232D" FontSize="12" CornerRadius="5" />
+                </Grid>
+            </Grid>
+        </Grid>
+
+        <Grid Grid.Row="2" ColumnDefinitions="*,*,*,*,*,*" ColumnSpacing="0">
+            <Button Grid.Column="0" Text="MC" CommandParameter="MC" Clicked="CalculatorButtonClicked" Style="{StaticResource MemoryButton}" />
+            <Button Grid.Column="1" Text="MR" CommandParameter="MR" Clicked="CalculatorButtonClicked" Style="{StaticResource MemoryButton}" />
+            <Button Grid.Column="2" Text="M+" CommandParameter="M+" Clicked="CalculatorButtonClicked" Style="{StaticResource MemoryButton}" />
+            <Button Grid.Column="3" Text="M−" CommandParameter="M−" Clicked="CalculatorButtonClicked" Style="{StaticResource MemoryButton}" />
+            <Button Grid.Column="4" Text="MS" CommandParameter="MS" Clicked="CalculatorButtonClicked" Style="{StaticResource MemoryButton}" />
+            <Button Grid.Column="5" Text="M⌄" CommandParameter="M⌄" Clicked="CalculatorButtonClicked" Style="{StaticResource MemoryButton}" />
+        </Grid>
+
+        <Grid Grid.Row="3" RowDefinitions="*,*,*,*,*,*" ColumnDefinitions="*,*,*,*"
+              RowSpacing="1" ColumnSpacing="1" Padding="5,0,5,5">
+            <Button Grid.Row="0" Grid.Column="0" Text="%" CommandParameter="%" Clicked="CalculatorButtonClicked" Style="{StaticResource FunctionButton}" />
+            <Button Grid.Row="0" Grid.Column="1" Text="CE" CommandParameter="CE" Clicked="CalculatorButtonClicked" Style="{StaticResource FunctionButton}" />
+            <Button Grid.Row="0" Grid.Column="2" Text="C" CommandParameter="C" Clicked="CalculatorButtonClicked" Style="{StaticResource FunctionButton}" />
+            <Button Grid.Row="0" Grid.Column="3" Text="⌫" CommandParameter="⌫" Clicked="CalculatorButtonClicked" Style="{StaticResource FunctionButton}" />
+            <Button Grid.Row="1" Grid.Column="0" Text="1/x" CommandParameter="1/x" Clicked="CalculatorButtonClicked" Style="{StaticResource FunctionButton}" />
+            <Button Grid.Row="1" Grid.Column="1" Text="x²" CommandParameter="x²" Clicked="CalculatorButtonClicked" Style="{StaticResource FunctionButton}" />
+            <Button Grid.Row="1" Grid.Column="2" Text="√x" CommandParameter="√x" Clicked="CalculatorButtonClicked" Style="{StaticResource FunctionButton}" />
+            <Button Grid.Row="1" Grid.Column="3" Text="÷" CommandParameter="÷" Clicked="CalculatorButtonClicked" Style="{StaticResource FunctionButton}" />
+            <Button Grid.Row="2" Grid.Column="0" Text="7" CommandParameter="7" Clicked="CalculatorButtonClicked" Style="{StaticResource KeyButton}" />
+            <Button Grid.Row="2" Grid.Column="1" Text="8" CommandParameter="8" Clicked="CalculatorButtonClicked" Style="{StaticResource KeyButton}" />
+            <Button Grid.Row="2" Grid.Column="2" Text="9" CommandParameter="9" Clicked="CalculatorButtonClicked" Style="{StaticResource KeyButton}" />
+            <Button Grid.Row="2" Grid.Column="3" Text="×" CommandParameter="×" Clicked="CalculatorButtonClicked" Style="{StaticResource FunctionButton}" />
+            <Button Grid.Row="3" Grid.Column="0" Text="4" CommandParameter="4" Clicked="CalculatorButtonClicked" Style="{StaticResource KeyButton}" />
+            <Button Grid.Row="3" Grid.Column="1" Text="5" CommandParameter="5" Clicked="CalculatorButtonClicked" Style="{StaticResource KeyButton}" />
+            <Button Grid.Row="3" Grid.Column="2" Text="6" CommandParameter="6" Clicked="CalculatorButtonClicked" Style="{StaticResource KeyButton}" />
+            <Button Grid.Row="3" Grid.Column="3" Text="−" CommandParameter="−" Clicked="CalculatorButtonClicked" Style="{StaticResource FunctionButton}" />
+            <Button Grid.Row="4" Grid.Column="0" Text="1" CommandParameter="1" Clicked="CalculatorButtonClicked" Style="{StaticResource KeyButton}" />
+            <Button Grid.Row="4" Grid.Column="1" Text="2" CommandParameter="2" Clicked="CalculatorButtonClicked" Style="{StaticResource KeyButton}" />
+            <Button Grid.Row="4" Grid.Column="2" Text="3" CommandParameter="3" Clicked="CalculatorButtonClicked" Style="{StaticResource KeyButton}" />
+            <Button Grid.Row="4" Grid.Column="3" Text="+" CommandParameter="+" Clicked="CalculatorButtonClicked" Style="{StaticResource FunctionButton}" />
+            <Button Grid.Row="5" Grid.Column="0" Text="+/−" CommandParameter="+/−" Clicked="CalculatorButtonClicked" Style="{StaticResource KeyButton}" />
+            <Button Grid.Row="5" Grid.Column="1" Text="0" CommandParameter="0" Clicked="CalculatorButtonClicked" Style="{StaticResource KeyButton}" />
+            <Button Grid.Row="5" Grid.Column="2" Text="." CommandParameter="." Clicked="CalculatorButtonClicked" Style="{StaticResource KeyButton}" />
+            <Button Grid.Row="5" Grid.Column="3" Text="=" CommandParameter="=" Clicked="CalculatorButtonClicked"
+                    BackgroundColor="#4CC2FF" TextColor="#10232D" FontSize="28" CornerRadius="5"
+                    Padding="0" Margin="1" />
+        </Grid>
+    </Grid>
+</ContentPage>

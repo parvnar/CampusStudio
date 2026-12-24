@@ -1,0 +1,13 @@
+# Generated build and user data
+**/bin/
+**/obj/
+.vs/
+dist/
+output/
+.testdata*/
+.rlib*/
+**/inst/server/
+*.user
+*.suo
+*.pdb
+*.zip

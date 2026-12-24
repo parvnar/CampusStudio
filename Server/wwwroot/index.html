@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Workspace Preview</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main id="preview">
+    <header class="bar"><span class="title">Workspace Preview</span><span class="muted">Local session</span></header>
+    <div class="toolbar"><span>Objects</span><input id="filter" type="search" placeholder="Filter objects" autocomplete="off"></div>
+    <div class="tablewrap"><table><thead><tr><th>Name</th><th>Type</th><th>Size</th></tr></thead><tbody id="objects"></tbody></table></div>
+    <div class="footer">Showing objects in the current environment</div>
+    <section id="setup" hidden>
+      <div class="setup-card">
+        <strong>Viewer shortcut</strong>
+        <p id="setup-text">Press 5 to 12 keys, then Save.</p>
+        <div id="setup-progress">0 / 12</div>
+        <button id="setup-save">Save</button><button id="setup-cancel" class="plain">Cancel</button>
+      </div>
+    </section>
+  </main>
+
+  <main id="chat" hidden>
+    <header class="bar"><span class="title">Workspace Preview</span><button id="hide" class="plain" title="Close preview">×</button></header>
+    <div class="chat-layout">
+      <aside id="sidebar">
+        <div class="toolbar"><strong>Recent</strong><button id="more" title="Options">⋯</button></div>
+        <div id="conversations"></div>
+      </aside>
+      <section id="thread">
+        <div class="toolbar"><button id="back" class="plain" title="Back">‹</button><strong id="thread-title">Select a conversation</strong><button id="thread-menu" class="plain" title="Conversation options">⋯</button></div>
+        <div id="messages"></div>
+        <div id="offers"></div>
+        <form id="compose"><label class="file-button" title="Send file">+<input id="file" type="file" hidden></label><input id="message" type="text" placeholder="Message" maxlength="8000" autocomplete="off"><button type="submit">➤</button></form>
+      </section>
+    </div>
+    <div id="toast" role="status"></div>
+  </main>
+
+  <div id="modal" class="modal-backdrop" hidden><form id="modal-form" class="modal-card"><h3 id="modal-title"></h3><label>Name<input id="modal-name" required maxlength="80"></label><div id="target-list"></div><div class="modal-actions"><button type="button" id="modal-cancel" class="plain">Cancel</button><button type="submit">Create</button></div></form></div>
+  <div id="action-layer" class="modal-backdrop" hidden><div id="action-card" class="modal-card"></div></div>
+  <script src="/app.js"></script>
+</body>
+</html>

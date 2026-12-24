@@ -1,0 +1,4 @@
+Name: Workspace Preview
+Description: Preview objects in the current R workspace
+Binding: open_workspace_preview
+Interactive: false
