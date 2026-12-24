@@ -1,4 +1,4 @@
-<img src="docs/project-cover.svg" width="100%" alt="CampusStudio — One service · multiple desktop interfaces">
+<img src="docs/after-hours.svg" width="100%" alt="CampusStudio — Nearside   /   One service, three interfaces">
 
 # CampusStudio
 
