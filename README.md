@@ -1,4 +1,30 @@
-# Shared local chat preview
+<img src="docs/project-cover.svg" width="100%" alt="CampusStudio — One service · multiple desktop interfaces">
+
+# CampusStudio
+
+One local chat service shares identity, pairing, history and files across normal chat, calculator and RStudio Viewer interfaces.
+
+**Status:** Windows preview · cross-published Mac RStudio source preview (untested). Not production-ready.
+
+[Releases](https://github.com/parvnar/CampusStudio/releases) · [Source layout](#source-layout) · [Usage and setup](#usage-and-setup)
+
+## Download the preview
+
+- [Windows preview ZIP](https://github.com/parvnar/CampusStudio/releases/download/v0.3.0-preview/CampusStudio-shared-Windows-preview-v3.zip) — extract the entire archive before running.
+- [Mac RStudio service and source preview](https://github.com/parvnar/CampusStudio/releases/download/v0.3.0-preview/CampusStudio-RStudio-Mac-source-preview-v3.zip) — not a compiled Mac desktop app; see [Mac setup notes](README-Mac.md).
+
+Preview downloads are supplied as-is. Use on networks and in settings where messaging is permitted. Review the security scope and platform limitations below before use.
+
+## Source layout
+
+| Folder | Purpose |
+| :-- | :-- |
+| `Desktop/` | Normal chat and calculator desktop shell |
+| `Server/ + ServerMac/` | Platform-specific service hosts |
+| `Service/ + CampusCalc.Core/` | Shared local chat state and networking |
+| `R/` | RStudio addin |
+
+## Usage and setup
 
 This is a new build with one local chat service and three ways to use it: a normal chat window, a calculator window, and an RStudio Viewer addin. All three use one identity, pairings, encrypted history, group and broadcast lists, and file directory on each laptop. The older CampusLink and CampusCalc ZIPs remain separate and unchanged; close them before starting this build because they can occupy the same LAN port.
 
@@ -25,3 +51,9 @@ Windows service: `dotnet publish Server/CampusStudio.Server.csproj -c Release -r
 Windows desktop: `dotnet publish Desktop/CampusStudio.Desktop.csproj -f net10.0-windows10.0.19041.0 -c Release -p:RuntimeIdentifierOverride=win-x64 -p:WindowsPackageType=None -p:WindowsAppSDKSelfContained=true`
 
 Mac service: `dotnet publish ServerMac/CampusStudio.Server.Mac.csproj -c Release -r osx-arm64 -p:SelfContained=true` (or `osx-x64`).
+
+---
+
+**Related projects:** [CampusLink](https://github.com/parvnar/CampusLink) · [CampusCalc](https://github.com/parvnar/CampusCalc) · [CampusStudio](https://github.com/parvnar/CampusStudio)
+
+<sub>Part of the [Parv Nar portfolio](https://github.com/parvnar). Preview software; see each repository's specific platform and testing status.</sub>
